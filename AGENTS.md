@@ -39,7 +39,14 @@ ruff check . --select E9,F821
 python -m pytest -q tests
 ```
 
-이 PC에서는 `uv run python -m pytest -q tests`로 돌려도 된다.
+이 PC(Windows)에서는 Python 3.12 가상환경(`.venv`)과 UTF-8 모드로 돌린다. 전체 실행에 약 9분 걸린다.
+
+```bash
+PYTHONUTF8=1 uv run python -m pytest -q tests
+```
+
+- `PYTHONUTF8=1`이 없으면 CP949 인코딩 오류로 테스트를 읽다가 멈춘다.
+- `tests/test_export_workbook_blend_review_1115.py::test_every_tool_in_a_scenario_block_has_no_broken_formula`는 Windows에서만 오류가 난다. 테스트가 Windows 경로(`\`)를 JSON 문자열에 그대로 넣기 때문이며, 계산 코드 문제가 아니다(2026-11-30 확인: 5,310 통과, 90 건너뜀, 이 1건만 오류). Linux CI에서는 통과한다.
 
 - 도구를 새로 만들거나 이름을 바꾸면 `README.md`, `README-EN.md`, `llms.txt`의 도구 표와 개수를 함께 고친다(일관성 테스트).
 - 도구 설명은 영어 한 줄로 시작하고 한국어 설명을 잇는다.
